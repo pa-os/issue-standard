@@ -6,7 +6,7 @@ Run every step in one shell, from the root of the repository that adopts the sta
 
    ```sh
    ISSUE_STANDARD=$(mktemp -d)
-   git clone --depth 1 <URL of this repository> "$ISSUE_STANDARD"
+   git clone --depth 1 https://github.com/pa-os/issue-standard.git "$ISSUE_STANDARD"
    ```
 
    Check: `test -f "$ISSUE_STANDARD/standard/issue-standard.md"` succeeds.
