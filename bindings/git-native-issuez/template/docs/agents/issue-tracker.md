@@ -4,7 +4,7 @@ Issues live in this repository's git refs (`refs/issues/*`) and follow the issue
 
 ## The standard's terms here
 
-- **Workflow state**: `workflow`; the states are set in `.gitissuez`. An issue without one is in the first, `refinement`.
+- **Workflow state**: `workflow`; the states are set in `.gitissuez`. An issue without one is in the first, `backlog`.
 - **Child issue**: `parent`. **Blocked by**: `blocked_by`. **Order**: `rank`.
 - **ID**: the short ID, a unique prefix of the issue's UUID.
 - **Closed**: state `closed`; the close reason is `reason`, the fixing commit `fixed_by`.

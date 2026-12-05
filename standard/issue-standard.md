@@ -12,7 +12,7 @@ How this repository's issues are organised and worked, whatever tool holds them.
 
 ## Workflow states
 
-`refinement`, `backlog`, `in-progress`, `review`, in that order. A new issue starts in `refinement`.
+`backlog`, `ready`, `in-progress`, `review`, in that order. A new issue starts in `backlog`.
 
 **Done** is a closed issue, never a workflow state: closed with reason `completed` and the commit that fixed it, once the work is merged and verified.
 
@@ -20,8 +20,8 @@ How this repository's issues are organised and worked, whatever tool holds them.
 
 An issue carries one triage label at a time:
 
-- `needs-triage` or `needs-info` while in `refinement`.
-- Its **autonomy level** (`autonomy:1`, `autonomy:2` or `autonomy:3`) from the moment it leaves `refinement` until it closes. An issue leaves `refinement` for `backlog`.
+- `needs-triage` or `needs-info` while in `backlog`.
+- Its **autonomy level** (`autonomy:1`, `autonomy:2` or `autonomy:3`) from the moment it leaves `backlog` until it closes. An issue leaves `backlog` for `ready`.
 
 An issue that will not be done is closed with reason `wontfix` and a comment saying why.
 
@@ -41,7 +41,7 @@ The human sets the level and may change it at any time; an issue whose level the
 
 ## Frontier
 
-The frontier of a parent issue is its open children in `backlog` with no open blocker, first in the parent's order, then oldest. An agent working without the human takes only `autonomy:1` and `autonomy:2` issues from it; `autonomy:3` issues wait until the human starts one.
+The frontier of a parent issue is its open children in `ready` with no open blocker, first in the parent's order, then oldest. An agent working without the human takes only `autonomy:1` and `autonomy:2` issues from it; `autonomy:3` issues wait until the human starts one.
 
 ## Closing a feature
 

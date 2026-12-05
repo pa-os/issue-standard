@@ -4,8 +4,8 @@ How a repository's issues are organised and worked, whatever tool holds them, so
 
 ## The standard
 
-- **Workflow states**: `refinement`, `backlog`, `in-progress`, `review`. Done is a closed issue.
-- **Triage**: an issue carries one triage label at a time. `needs-triage` and `needs-info` are labels in `refinement`. A ready issue carries its autonomy level instead, from `backlog` until it closes; `autonomy:2` unless the human names another. `wontfix` closes the issue with reason `wontfix`.
+- **Workflow states**: `backlog`, `ready`, `in-progress`, `review`. Done is a closed issue.
+- **Triage**: an issue carries one triage label at a time. `needs-triage` and `needs-info` are labels in `backlog`. A ready issue carries its autonomy level instead, from `ready` until it closes; `autonomy:2` unless the human names another. `wontfix` closes the issue with reason `wontfix`.
 - **Autonomy levels**: `autonomy:1`, the agent works alone until done, merging its own pull request; `autonomy:2`, the agent implements and the human signs off on the pull request; `autonomy:3`, human and agent together on each step. An agent may raise the level, only the human lowers it.
 - **Features**: a spec is a parent issue labelled `spec`, with the same workflow states and triage labels as any issue; its tickets are child issues ordered by blockers. A feature ends by harvesting what still matters into the repository's docs and closing the spec; nothing is deleted.
 
