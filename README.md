@@ -88,10 +88,8 @@ A binding maps the standard onto one issue tool.
 
 - [git-native-issuez](bindings/git-native-issuez/README.md): issues stored as git refs.
 
-To bind another tool, write a `docs/agents/issue-tracker.md` that says how each operation of the standard is done in that tool.
+To bind another tool, write a `docs/agents/issue-tracker.md` that says how each operation of the standard is done in that tool, a `SETUP.md` playbook, and a `MOVING-ISSUES.md` playbook.
 
 ## Adopting it
 
-1. Copy `standard/`, and any add-on you use, into the repository's `docs/agents/`.
-2. Follow the setup of the binding for your issue tool.
-3. If the repository already has issues elsewhere, move the open ones over. Move each spec first, then its sub-issues, blockers first, so every blocker refers to an existing issue.
+Follow the playbook in [ADOPTING.md](ADOPTING.md).
