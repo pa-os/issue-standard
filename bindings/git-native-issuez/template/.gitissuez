@@ -1,0 +1,2 @@
+[issue]
+	workflowStates = refinement,backlog,in-progress,review
