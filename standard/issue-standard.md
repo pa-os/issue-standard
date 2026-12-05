@@ -6,7 +6,7 @@ How this repository's issues are organised and worked, whatever tool holds them.
 
 - An **issue** has a title, a description, comments, labels, one workflow state, and is open or closed.
 - A **spec** is an issue labelled `spec`; its description is the spec. It goes through the same workflow states and carries a triage label like any other issue.
-- A **ticket** is a child issue of its spec. It names the tickets it is **blocked by**, and has a place in the spec's **order**.
+- A **sub-issue** is a child issue of another issue, its parent; a spec's sub-issues hold the feature's work. A sub-issue names the issues it is **blocked by**, and has a **rank** among its parent's sub-issues: its place in the sequence they are to be worked in. Blockers come first; rank orders what they leave.
 - An issue is named by its ID in the tool, in comments, links and commit messages alike.
 - Decisions and progress go into comments on the issue they concern.
 
@@ -41,13 +41,13 @@ The human sets the level and may change it at any time; an issue whose level the
 
 ## Frontier
 
-The frontier of a parent issue is its open children in `ready` with no open blocker, first in the parent's order, then oldest. An agent working without the human takes only `autonomy:1` and `autonomy:2` issues from it; `autonomy:3` issues wait until the human starts one.
+The frontier of a parent issue is its open children in `ready` with no open blocker, first by rank, then oldest. An agent working without the human takes only `autonomy:1` and `autonomy:2` issues from it; `autonomy:3` issues wait until the human starts one.
 
 ## Closing a feature
 
-When every ticket of a spec is closed:
+When every sub-issue of a spec is closed:
 
-1. **Harvest.** Read the spec and every ticket with its comments, and carry over what still matters into the repository's lasting docs, as its `AGENTS.md` says.
+1. **Harvest.** Read the spec and every sub-issue with its comments, and carry over what still matters into the repository's lasting docs, as its `AGENTS.md` says.
 2. **Close** the spec with reason `completed` and a comment naming the harvest commit.
 
 Closed issues stay readable in the tool; nothing is deleted.

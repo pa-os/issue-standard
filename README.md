@@ -1,30 +1,97 @@
 # issue-standard
 
-How a repository's issues are organised and worked, whatever tool holds them, so that agents and humans work issues the same way in every repository.
+My standard for organising and working a repository's issues, for humans and AI agents alike. It is independent of the tool that holds the issues. Every repository that adopts it uses the same workflow states, labels and rules. An agent that knows the standard can work issues in any of those repositories.
 
-## The standard
+This page gives an overview. The full rules are in [standard/issue-standard.md](standard/issue-standard.md).
 
-- **Workflow states**: `backlog`, `ready`, `in-progress`, `review`. Done is a closed issue.
-- **Triage**: an issue carries one triage label at a time. `needs-triage` and `needs-info` are labels in `backlog`. A ready issue carries its autonomy level instead, from `ready` until it closes; `autonomy:2` unless the human names another. `wontfix` closes the issue with reason `wontfix`.
-- **Autonomy levels**: `autonomy:1`, the agent works alone until done, merging its own pull request; `autonomy:2`, the agent implements and the human signs off on the pull request; `autonomy:3`, human and agent together on each step. An agent may raise the level, only the human lowers it.
-- **Features**: a spec is a parent issue labelled `spec`, with the same workflow states and triage labels as any issue; its tickets are child issues ordered by blockers. A feature ends by harvesting what still matters into the repository's docs and closing the spec; nothing is deleted.
+## Workflow
 
-The full rules are in [standard/issue-standard.md](standard/issue-standard.md).
+Each open issue is in exactly one of four workflow states:
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "in-progress" as in_progress
+    [*] --> backlog: created
+    backlog --> ready: refined
+    ready --> in_progress: claimed
+    in_progress --> review: pull request
+    review --> [*]: merged and verified
+```
+
+- **backlog**: the issue exists but is not yet ready to work on.
+- **ready**: the issue is refined and has an autonomy level. It can be worked.
+- **in-progress**: someone has claimed the issue. Claiming comes before any work, so two agents never work the same issue.
+- **review**: a pull request is open.
+
+Done is not a workflow state. A finished issue is closed with reason `completed` and the commit that fixed it. An issue that will not be done is closed with reason `wontfix` and a comment saying why. Closed issues are never deleted.
+
+## Triage labels
+
+An issue carries exactly one triage label at a time. Its workflow state decides which one:
+
+| State | Triage label |
+| --- | --- |
+| `backlog` | `needs-triage` (not looked at yet) or `needs-info` (waiting for an answer) |
+| `ready`, `in-progress`, `review` | the autonomy level: `autonomy:1`, `autonomy:2` or `autonomy:3` |
+
+When an issue moves to `ready`, its triage label is replaced by an autonomy level. The state change and the label change happen in one write.
+
+## Autonomy levels
+
+The autonomy level says how far an agent may work on the issue on its own:
+
+| Level | The agent | The human |
+| --- | --- | --- |
+| `autonomy:1` | claims, implements, verifies, opens the pull request, reviews it, merges, closes | is not asked |
+| `autonomy:2` | claims, implements, verifies, opens the pull request | approves and merges |
+| `autonomy:3` | proposes each step and acts once the human agrees | agrees to each step, reviews and merges |
+
+The human sets the level; `autonomy:2` is the default. An agent may raise the level when the work needs a judgment call, and explains why in a comment. Only the human lowers it.
+
+## Specs, sub-issues and the frontier
+
+A feature is a **spec**: an issue labelled `spec` whose description holds the specification. Because a spec is itself an issue, the feature's work lives in its **sub-issues**: its child issues. Each sub-issue has a **rank**, its place in the sequence the sub-issues are to be worked in, and may be blocked by other issues.
+
+The **frontier** is the work an agent can take next. It contains the open sub-issues in `ready` that have no open blocker, first by rank, then oldest first.
+
+```mermaid
+flowchart TB
+    spec["<b>spec</b><br/>CSV export"]
+    t1["1 · schema<br/>closed"]:::closed
+    t2["2 · writer<br/>ready"]:::frontier
+    t3["3 · CLI flag<br/>ready"]
+    t4["4 · docs<br/>backlog"]
+    spec --- t1 & t2 & t3 & t4
+    t1 -. blocks .-> t2
+    t2 -. blocks .-> t3
+    classDef frontier fill:#cdeccd,stroke:#2a7a2a,color:#000
+    classDef closed fill:#e6e6e6,stroke:#999,color:#555
+```
+
+In this example only sub-issue 2 is on the frontier. Its blocker, sub-issue 1, is closed. Sub-issue 3 is still blocked by sub-issue 2, and sub-issue 4 is not ready yet.
+
+An agent working without the human takes `autonomy:1` and `autonomy:2` sub-issues from the frontier. `autonomy:3` sub-issues wait until the human starts them.
+
+When every sub-issue of a spec is closed, the feature ends in two steps:
+
+1. **Harvest**: carry what still matters from the spec and its sub-issues into the repository's lasting documentation.
+2. **Close** the spec, with a comment naming the harvest commit.
 
 ## Add-ons
 
-- [Wayfinding](add-ons/wayfinding.md): a huge, foggy effort planned as a map of decision tickets, for `/wayfinder`.
+- [Wayfinding](add-ons/wayfinding.md): runs Matt Pocock's [`wayfinder` skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/wayfinder) on the standard. It plans a large, uncertain effort as a map whose sub-issues are decisions.
 
 ## Bindings
 
-A binding says how the standard's operations are done in one tool, in a `docs/agents/issue-tracker.md` of its own, plus the tool's setup.
+A binding maps the standard onto one issue tool.
 
-- [git-native-issuez](bindings/git-native-issuez/README.md)
+- [git-native-issuez](bindings/git-native-issuez/README.md): issues stored as git refs.
 
-A new binding maps each of these: labels; one workflow state per issue (a tool without such a field keeps it as a label of its own, one at a time); child issues; blockers; order; comments; closing with a reason and the fixing commit; and the frontier query. Where the tool can, a write fails if the issue changed since it was read.
+To bind another tool, write a `docs/agents/issue-tracker.md` that says how each operation of the standard is done in that tool.
 
-## Adopting it in a repository
+## Adopting it
 
-1. Copy `standard/`, and any add-on the repository uses, into its `docs/agents/`.
-2. Follow the setup of the binding for the repository's tool.
-3. If the repository already tracks issues elsewhere, move the open ones over: a spec first, then its tickets blockers first, so their blockers name real IDs.
+1. Copy `standard/`, and any add-on you use, into the repository's `docs/agents/`.
+2. Follow the setup of the binding for your issue tool.
+3. If the repository already has issues elsewhere, move the open ones over. Move each spec first, then its sub-issues, blockers first, so every blocker refers to an existing issue.
