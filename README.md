@@ -84,6 +84,7 @@ When every sub-issue of a spec is closed, the feature ends in two steps:
 ## Add-ons
 
 - [Wayfinding](add-ons/wayfinding.md): runs Matt Pocock's [`wayfinder` skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/wayfinder) on the standard. It plans a large, uncertain effort as a map whose sub-issues are decisions.
+- [Triage labels](add-ons/triage-labels.md): runs Matt Pocock's [`triage` skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/triage) on the standard. It says what each of the skill's roles is as a triage label, an autonomy level or a close reason.
 
 ## Bindings
 

@@ -17,6 +17,7 @@ Run every step in one shell, from the root of the repository that adopts the sta
    mkdir -p docs/agents
    cp "$ISSUE_STANDARD/standard/issue-standard.md" docs/agents/
    cp "$ISSUE_STANDARD/add-ons/wayfinding.md" docs/agents/   # only with the wayfinding add-on
+   cp "$ISSUE_STANDARD/add-ons/triage-labels.md" docs/agents/   # only with the triage-labels add-on
    ```
 
    Check: `ls docs/agents` lists `issue-standard.md` and every add-on you chose.
@@ -27,6 +28,7 @@ Run every step in one shell, from the root of the repository that adopts the sta
    AGENT_INSTRUCTIONS=AGENTS.md   # the file your agents load -> use CLAUDE.md for Claude
    cat "$ISSUE_STANDARD/standard/AGENTS-snippet.md" >> "$AGENT_INSTRUCTIONS"
    echo '- `docs/agents/wayfinding.md`: how `/wayfinder` maps are kept as issues.' >> "$AGENT_INSTRUCTIONS"   # only with the wayfinding add-on
+   echo '- `docs/agents/triage-labels.md`: what each role of `/triage` is under the standard.' >> "$AGENT_INSTRUCTIONS"   # only with the triage-labels add-on
    ```
 
    Check: the file has exactly one section about issues, the `## Issues` section that lists `issue-standard.md`, `issue-tracker.md` and every add-on you copied.
