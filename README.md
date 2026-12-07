@@ -90,6 +90,7 @@ When every sub-issue of a spec is closed, the feature ends in two steps:
 A binding maps the standard onto one issue tool.
 
 - [git-native-issuez](bindings/git-native-issuez/README.md): issues stored as git refs.
+- [GitHub](bindings/github/README.md): issues on GitHub, worked with the `gh` CLI.
 
 To bind another tool, write a `docs/agents/issue-tracker.md` that says how each operation of the standard is done in that tool, a `SETUP.md` playbook, and a `MOVING-ISSUES.md` playbook.
 
