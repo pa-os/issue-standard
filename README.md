@@ -16,6 +16,7 @@ stateDiagram-v2
     backlog --> ready: refined
     ready --> in_progress: claimed
     in_progress --> review: pull request
+    in_progress --> backlog: new evidence, autonomy 1
     review --> [*]: merged and verified
 ```
 
@@ -23,6 +24,8 @@ stateDiagram-v2
 - **ready**: the issue is refined and has an autonomy level. It can be worked.
 - **in-progress**: someone has claimed the issue. Claiming comes before any work, so two agents never work the same issue.
 - **review**: a pull request is open.
+
+An issue goes back to `backlog` only on new evidence that it is not ready after all, and only when the agent cannot answer the question itself. An agent does this on an `autonomy:1` issue; on any other the question goes to the human and the issue stays `in-progress`.
 
 Done is not a workflow state. A finished issue is closed with reason `completed` and the commit that fixed it. An issue that will not be done is closed with reason `wontfix` and a comment saying why. Closed issues are never deleted.
 

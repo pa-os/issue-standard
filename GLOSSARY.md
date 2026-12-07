@@ -41,7 +41,7 @@ Where an **Open** issue stands in its work: `backlog`, `ready`, `in-progress` or
 _Avoid_: Status, state (alone), column
 
 **Backlog**:
-The first **Workflow state**: the issue exists but is not yet refined; it carries `needs-triage` or `needs-info`.
+The first **Workflow state**: the issue exists but is not yet refined; it carries `needs-triage` or `needs-info`. An issue comes back to it only on new evidence that it is not ready: moved by the **Agent** on an `autonomy:1` issue, by the **Human** on any other.
 _Avoid_: Refinement, triage, inbox
 
 **Ready**:
@@ -73,7 +73,7 @@ _Avoid_: Assign, pick up, take
 ## Triage and autonomy
 
 **Triage label**:
-The one label that says what an issue needs next: `needs-triage` or `needs-info` in **Backlog**, its **Autonomy level** from **Ready** until it closes.
+The one label that says what an issue needs next: `needs-triage` or `needs-info` in **Backlog**, its **Autonomy level** from **Ready** until it closes or goes back to **Backlog**.
 
 **Autonomy level**:
 How far an **Agent** works an issue on its own: `autonomy:1` agent alone, `autonomy:2` the **Human** signs off on the pull request, `autonomy:3` the **Human** agrees to each step. `autonomy:2` unless the human names another.

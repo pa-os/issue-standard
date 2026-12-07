@@ -14,6 +14,11 @@ How this repository's issues are organised and worked, whatever tool holds them.
 
 `backlog`, `ready`, `in-progress`, `review`, in that order. A new issue starts in `backlog`.
 
+New evidence, most often found while an issue is `in-progress`, may show that it is not ready after all. The agent first tries to answer the question the evidence raises itself. When it cannot:
+
+- On an `autonomy:1` issue, where the human is not asked, it comments what it found and moves the issue **back to `backlog`** with `needs-triage`, or with `needs-info` when a question to someone is open. That write ends the claim.
+- On any other issue it puts the question to the human in a comment, and the issue stays `in-progress` while they clear it up. Only the human moves such an issue back to `backlog`.
+
 **Done** is a closed issue, never a workflow state: closed with reason `completed` and the commit that fixed it, once the work is merged and verified.
 
 ## Triage labels
@@ -21,7 +26,7 @@ How this repository's issues are organised and worked, whatever tool holds them.
 An issue carries one triage label at a time:
 
 - `needs-triage` or `needs-info` while in `backlog`.
-- Its **autonomy level** (`autonomy:1`, `autonomy:2` or `autonomy:3`) from the moment it leaves `backlog` until it closes. An issue leaves `backlog` for `ready`.
+- Its **autonomy level** (`autonomy:1`, `autonomy:2` or `autonomy:3`) from the moment it leaves `backlog` until it closes or goes back to `backlog`. An issue leaves `backlog` for `ready`.
 
 An issue that will not be done is closed with reason `wontfix` and a comment saying why.
 
