@@ -41,7 +41,7 @@ Where an **Open** issue stands in its work: `backlog`, `ready`, `in-progress` or
 _Avoid_: Status, state (alone), column
 
 **Backlog**:
-The first **Workflow state**: the issue exists but is not yet refined; it carries `needs-triage` or `needs-info`. An issue comes back to it only on new evidence that it is not ready: moved by the **Agent** on an `autonomy:3` issue or when the **Change risk** rises to high, by the **Human** on any other.
+The first **Workflow state**: the issue exists but is not yet refined; it carries `needs-triage` or `needs-info`. An issue comes back to it only on new evidence that it is not ready.
 _Avoid_: Refinement, triage, inbox
 
 **Ready**:
@@ -77,14 +77,14 @@ The one label that says what an issue needs next: `needs-triage` or `needs-info`
 
 **Autonomy level**:
 How far an **Agent** works an issue on its own, from 1 (least) to 3 (most): `autonomy:1` the **Human** approves the plan and gives **Acceptance**, `autonomy:2` the **Human** gives **Acceptance**, `autonomy:3` agent alone. The **Change risk** sets the highest level allowed.
-_Avoid_: Mode, permission level, trust level; 1 as the most autonomy
+_Avoid_: Mode, permission level, trust level
 
 **Change risk**:
 How much a change can break: low, medium or high. It follows from what the change touches.
 _Avoid_: Risk level, criticality, priority
 
 **Acceptance**:
-The **Human**'s yes to a change that has passed its review: they merge the pull request or tell an **Agent** in words to merge it. An issue waiting for it carries `needs:acceptance` in **Review**.
+The **Human**'s yes to a change that has passed its review: they merge the pull request or tell an **Agent** in words to merge it.
 _Avoid_: Sign-off, approval
 
 **Frontier**:

@@ -62,7 +62,7 @@ Before 2026-12-21, `autonomy:1` meant the agent alone and `autonomy:3` meant the
 
    Check: `autonomy-swap.txt` exists, or `autonomy:1` is the most autonomy in the repository's copy. If it is the least, find out whether the labels of the open issues were swapped when the copy was replaced (`git log docs/agents/issue-standard.md` shows when). If they were, stop here; if not, go on with step 2, but leave out the issues labelled since then: they already have the new meaning.
 
-2. **Swap the labels.** Where the tool keeps issues in each clone, share them first, as `docs/agents/issue-tracker.md` says. Unless `autonomy-swap.txt` exists, write the open issues with `autonomy:1` and those with `autonomy:3` to it as two lists, before changing any label. List all of them, not only the tool's first page: `gh issue list` stops at 30 without `--limit`. Then give every issue on the first list `autonomy:3` and every issue on the second `autonomy:1`, each in place of the old label. Issues with `autonomy:2` keep it.
+2. **Swap the labels.** Where the tool keeps issues in each clone, share them first, as `docs/agents/issue-tracker.md` says. Unless `autonomy-swap.txt` exists, write the open issues with `autonomy:1` and those with `autonomy:3` to it as two lists, before changing any label. List all of them: `gh issue list` stops at 30 without `--limit`. Then give every issue on the first list `autonomy:3` and every issue on the second `autonomy:1`, each in place of the old label.
 
    Check: the issues that now carry `autonomy:3` are exactly the first list, and those with `autonomy:1` the second, apart from the issues left out in step 1.
 

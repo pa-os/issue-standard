@@ -16,7 +16,7 @@ stateDiagram-v2
     backlog --> ready: refined
     ready --> in_progress: claimed
     in_progress --> review: pull request
-    review --> in_progress: blocking finding or returned
+    review --> in_progress: proven finding or returned
     in_progress --> backlog: not ready after all
     review --> backlog: risk rose to high
     review --> [*]: merged and verified
@@ -27,7 +27,7 @@ stateDiagram-v2
 - **in-progress**: someone has claimed the issue. Claiming comes before any work, so two agents never work the same issue.
 - **review**: a pull request is open. The label `needs:acceptance` marks one that has passed its review and waits for the human.
 
-An issue goes back to `backlog` only on new evidence that it is not ready after all, and only when the agent cannot answer the question itself. An agent does this on an `autonomy:3` issue; on any other the question goes to the human and the issue stays `in-progress`, unless its change risk rises to high.
+An issue goes back to `backlog` only on new evidence that it is not ready after all, and only when the agent cannot answer the question itself. An agent does this on an `autonomy:3` issue; on any other the question goes to the human and the issue stays `in-progress`, unless its change risk rises to high and it needs a plan.
 
 Done is not a workflow state. A finished issue is closed with reason `completed` and the commit that fixed it. An issue that will not be done is closed with reason `wontfix` and a comment saying why. Closed issues are never deleted.
 
@@ -49,12 +49,10 @@ The autonomy level says how far an agent may work on the issue on its own:
 | Level | The agent | The human |
 | --- | --- | --- |
 | `autonomy:1` (least) | as at `autonomy:2`, on a plan approved before the issue is `ready` | approves the plan, then accepts the change |
-| `autonomy:2` | claims, implements, verifies, opens the pull request, has it reviewed | accepts the change: merges, or tells an agent to |
-| `autonomy:3` (most) | as at `autonomy:2`, then merges and closes | is not asked, unless the review leaves a serious finding unproven |
+| `autonomy:2` | claims, implements, verifies, opens the pull request, has it reviewed by agents that did not build it | accepts the change: merges, or tells an agent to |
+| `autonomy:3` (most) | as at `autonomy:2`, then merges and closes | is not asked |
 
-At every level, the review is done by agents that did not build the change.
-
-The **change risk** sets the highest level an issue may have: high risk allows `autonomy:1`, medium `autonomy:2`, low `autonomy:3`. [The standard](standard/issue-standard.md#autonomy-levels) lists what counts as which. The human may name a lower level. An agent lowers the level when the work turns out riskier than thought, and explains why in a comment; it never raises it. When the risk rises to high, the issue goes back to `backlog` for a plan.
+The **change risk** sets the highest level an issue may have: high risk allows `autonomy:1`, medium `autonomy:2`, low `autonomy:3`. [The standard](standard/issue-standard.md#autonomy-levels) lists what counts as which. The human may name a lower level. An agent lowers the level when the work turns out riskier than thought, and explains why in a comment; it never raises it.
 
 Until 2026-12-21 the numbers ran the other way. A repository that adopted the standard before then follows [Updating from before 2026-12-21](ADOPTING.md#updating-from-before-2026-12-21).
 
