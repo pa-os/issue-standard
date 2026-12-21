@@ -29,13 +29,14 @@ Step 4 of [ADOPTING.md](../../ADOPTING.md). Run every step in the same shell, fr
    gh label create review --force --description "Workflow state: a pull request is open"
    gh label create needs-triage --force --description "Triage: not looked at yet"
    gh label create needs-info --force --description "Triage: waiting for an answer"
-   gh label create autonomy:1 --force --description "Autonomy: the agent alone"
-   gh label create autonomy:2 --force --description "Autonomy: the human signs off"
-   gh label create autonomy:3 --force --description "Autonomy: the human on each step"
+   gh label create autonomy:1 --force --description "Autonomy, least: the human approves the plan and accepts the change"
+   gh label create autonomy:2 --force --description "Autonomy: the human accepts the change"
+   gh label create autonomy:3 --force --description "Autonomy, most: the agent alone"
+   gh label create needs:acceptance --force --description "Reviewed, waits for the human to accept the change"
    gh label create spec --force --description "The issue's description is a feature's spec"
    gh label create wontfix --force --description "Closed and will not be done"
    ```
 
-   Check: `gh label list --limit 100 --json name --jq '.[].name'` lists all eleven.
+   Check: `gh label list --limit 100 --json name --jq '.[].name'` lists all twelve.
 
 The binding adds no file to commit in step 6 of `ADOPTING.md` beyond `docs/agents/`.
