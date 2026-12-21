@@ -16,7 +16,7 @@ stateDiagram-v2
     backlog --> ready: refined
     ready --> in_progress: claimed
     in_progress --> review: pull request
-    review --> in_progress: proven finding or returned
+    review --> in_progress: serious finding proven, or returned
     in_progress --> backlog: not ready after all
     review --> backlog: risk rose to high
     review --> [*]: merged and verified
@@ -25,9 +25,9 @@ stateDiagram-v2
 - **backlog**: the issue exists but is not yet ready to work on.
 - **ready**: the issue is refined, the human has said it is ready, and it has an autonomy level. It can be worked.
 - **in-progress**: someone has claimed the issue. Claiming comes before any work, so two agents never work the same issue.
-- **review**: a pull request is open. The label `needs:acceptance` marks one that has passed its review and waits for the human.
+- **review**: a pull request is open. The label `needs:acceptance` marks one that waits for the human's acceptance.
 
-An issue goes back to `backlog` only on new evidence that it is not ready after all, and only when the agent cannot answer the question itself. An agent does this on an `autonomy:3` issue; on any other the question goes to the human and the issue stays `in-progress`, unless its change risk rises to high and it needs a plan.
+An issue goes back to `backlog` only on new evidence that it is not ready after all, and only when the agent cannot answer the question itself. An agent does this on an `autonomy:3` issue; on any other the question goes to the human and the issue stays `in-progress`, unless its change risk rises to high: then it goes back for a plan.
 
 Done is not a workflow state. A finished issue is closed with reason `completed` and the commit that fixed it. An issue that will not be done is closed with reason `wontfix` and a comment saying why. Closed issues are never deleted.
 
@@ -50,7 +50,7 @@ The autonomy level says how far an agent may work on the issue on its own:
 | --- | --- | --- |
 | `autonomy:1` (least) | as at `autonomy:2`, on a plan approved before the issue is `ready` | approves the plan, then accepts the change |
 | `autonomy:2` | claims, implements, verifies, opens the pull request, has it reviewed by agents that did not build it | accepts the change: merges, or tells an agent to |
-| `autonomy:3` (most) | as at `autonomy:2`, then merges and closes | is not asked |
+| `autonomy:3` (most) | as at `autonomy:2`, then merges and closes | is asked only when a serious finding stays unproven |
 
 The **change risk** sets the highest level an issue may have: high risk allows `autonomy:1`, medium `autonomy:2`, low `autonomy:3`. [The standard](standard/issue-standard.md#autonomy-levels) lists what counts as which. The human may name a lower level. An agent lowers the level when the work turns out riskier than thought, and explains why in a comment; it never raises it.
 
@@ -88,7 +88,7 @@ When every sub-issue of a spec is closed, the feature ends in two steps:
 ## Add-ons
 
 - [Wayfinding](add-ons/wayfinding.md): runs Matt Pocock's [`wayfinder` skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/wayfinder) on the standard. It plans a large, uncertain effort as a map whose sub-issues are decisions.
-- [Triage labels](add-ons/triage-labels.md): runs Matt Pocock's [`triage` skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/triage) on the standard. It says what each of the skill's roles is as a triage label, an autonomy level or a close reason.
+- [Triage labels](add-ons/triage-labels.md): runs Matt Pocock's [`triage` skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/triage) on the standard. It says what the skill's roles are as a triage label, an autonomy level or a close reason.
 
 ## Bindings
 

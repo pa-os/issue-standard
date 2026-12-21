@@ -53,7 +53,7 @@ The **Workflow state** of a **Claimed** issue being worked.
 _Avoid_: Doing, active, started
 
 **Review**:
-The **Workflow state** of an issue whose pull request is open; `review` names this state; "the review" is the check of the change by **Agents** that did not build it.
+The **Workflow state** of an issue whose pull request is open. "The review" is the check of the change by **Agents** that did not build it.
 _Avoid_: In review, PR open
 
 **Open** / **Closed**:
@@ -84,7 +84,7 @@ How much a change can break: low, medium or high. It follows from what the chang
 _Avoid_: Risk level, criticality, priority
 
 **Acceptance**:
-The **Human**'s yes to a change that has passed its review: they merge the pull request or tell an **Agent** in words to merge it.
+The **Human**'s yes to a reviewed change: they merge the pull request or tell an **Agent** in words to merge it.
 _Avoid_: Sign-off, approval
 
 **Frontier**:

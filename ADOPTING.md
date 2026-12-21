@@ -70,7 +70,7 @@ Before 2026-12-21, `autonomy:1` meant the agent alone and `autonomy:3` meant the
 
    Check: every line that `git grep -n 'autonomy:[13]'` prints means the new levels.
 
-4. **Check each open issue against the new standard.** Lower the levels that are higher than the change risk allows. Give `needs:acceptance` to each issue in `review` whose change has passed its review and waits for the human. Move an `autonomy:1` issue without an approved plan back to `backlog` with `needs-info`.
+4. **Check each open issue against the new standard.** Lower the levels that are higher than the change risk allows. Give `needs:acceptance` to each issue in `review` whose change waits for the human's acceptance. Move an `autonomy:1` issue without an approved plan back to `backlog` with `needs-info`.
 
    Check: no open issue has a higher level than its change risk allows.
 
