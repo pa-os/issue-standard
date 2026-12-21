@@ -51,3 +51,25 @@ Run every step in one shell, from the root of the repository that adopts the sta
 7. **Check with an agent.** Start a new agent session in the repository and ask which issues are in `backlog`.
 
    Check: the agent answers through the binding's issue tools, using the standard's workflow states.
+
+## Updating from before 2026-12-21
+
+Before 2026-12-21, `autonomy:1` meant the agent alone and `autonomy:3` meant the human on each step. Now `autonomy:3` is the agent alone. An issue that keeps its old label gets the opposite of what the human chose, so change the labels and the standard together, while no agent works in the repository.
+
+1. **Tell which version the repository has.**
+
+   Check: `grep 'autonomy:1.*agent alone' docs/agents/issue-standard.md` prints a line. If it prints nothing, the repository already has the new levels; stop here, because a second swap would undo the first.
+
+2. **Swap the labels.** List the open issues with `autonomy:1` and those with `autonomy:3` before changing any. Then give the first list `autonomy:3` and the second `autonomy:1`, each in place of the old label. Issues with `autonomy:2` keep it.
+
+   Check: the issues that now carry `autonomy:3` are exactly the first list, and those with `autonomy:1` the second.
+
+3. **Replace the standard.** Run steps 1 and 2 of the playbook above. If the repository changed its copy of the standard, carry those changes over and swap the levels in them. Do the same in every other file that names a level, such as `docs/agents/issue-tracker.md`.
+
+   Check: the command in step 1 prints nothing, and every line that `grep -rn 'autonomy:[13]' docs/agents` prints means the new levels.
+
+4. **Check each level against the change risk** the standard now defines, and lower the ones that are too high.
+
+   Check: no open issue has a higher level than its change risk allows.
+
+5. **Commit** `docs/agents/`.

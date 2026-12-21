@@ -5,7 +5,7 @@ The language of the issue standard: how a repository's issues are organised and 
 ## People
 
 **Human**:
-The person who owns the repository's decisions: sets **Autonomy levels**, signs off on work and is the only one who lowers a level.
+The person who owns the repository's decisions: says when an issue is **Ready**, gives **Acceptance** and is the only one who may raise an **Autonomy level**.
 _Avoid_: User, owner, maintainer
 
 **Agent**:
@@ -76,8 +76,16 @@ _Avoid_: Assign, pick up, take
 The one label that says what an issue needs next: `needs-triage` or `needs-info` in **Backlog**, its **Autonomy level** from **Ready** until it closes.
 
 **Autonomy level**:
-How far an **Agent** works an issue on its own: `autonomy:1` agent alone, `autonomy:2` the **Human** signs off on the pull request, `autonomy:3` the **Human** agrees to each step. `autonomy:2` unless the human names another.
-_Avoid_: Mode, permission level, trust level
+How far an **Agent** works an issue on its own, from 1 (least) to 3 (most): `autonomy:1` the **Human** approves the plan and gives **Acceptance**, `autonomy:2` the **Human** gives **Acceptance**, `autonomy:3` agent alone. The **Change risk** sets the highest level allowed.
+_Avoid_: Mode, permission level, trust level; 1 as the most autonomy
+
+**Change risk**:
+How much a change can break: low, medium or high. It follows from what the change touches.
+_Avoid_: Risk level, criticality, priority
+
+**Acceptance**:
+The **Human**'s yes to a change that has passed its review: they merge the pull request or tell an **Agent** in words to merge it. An issue waiting for it carries `needs:acceptance` in **Review**.
+_Avoid_: Sign-off, approval
 
 **Frontier**:
 The **Sub-issues** of a parent issue that can be worked next: **Open**, in **Ready**, with no open **Blocker**, first by **Rank**, then oldest.
