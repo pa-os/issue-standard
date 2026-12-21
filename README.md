@@ -23,9 +23,11 @@ stateDiagram-v2
 ```
 
 - **backlog**: the issue exists but is not yet ready to work on.
-- **ready**: the issue is refined, the human has said it is ready, and it has an autonomy level. It can be worked. New evidence can send an issue back to `backlog`.
+- **ready**: the issue is refined, the human has said it is ready, and it has an autonomy level. It can be worked.
 - **in-progress**: someone has claimed the issue. Claiming comes before any work, so two agents never work the same issue.
 - **review**: a pull request is open. The label `needs:acceptance` marks one that has passed its review and waits for the human.
+
+An issue goes back to `backlog` only on new evidence that it is not ready after all, and only when the agent cannot answer the question itself. An agent does this on an `autonomy:3` issue; on any other the question goes to the human and the issue stays `in-progress`, unless its change risk rises to high.
 
 Done is not a workflow state. A finished issue is closed with reason `completed` and the commit that fixed it. An issue that will not be done is closed with reason `wontfix` and a comment saying why. Closed issues are never deleted.
 
@@ -88,12 +90,14 @@ When every sub-issue of a spec is closed, the feature ends in two steps:
 ## Add-ons
 
 - [Wayfinding](add-ons/wayfinding.md): runs Matt Pocock's [`wayfinder` skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/wayfinder) on the standard. It plans a large, uncertain effort as a map whose sub-issues are decisions.
+- [Triage labels](add-ons/triage-labels.md): runs Matt Pocock's [`triage` skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/triage) on the standard. It says what each of the skill's roles is as a triage label, an autonomy level or a close reason.
 
 ## Bindings
 
 A binding maps the standard onto one issue tool.
 
 - [git-native-issuez](bindings/git-native-issuez/README.md): issues stored as git refs.
+- [GitHub](bindings/github/README.md): issues on GitHub, worked with the `gh` CLI.
 
 To bind another tool, write a `docs/agents/issue-tracker.md` that says how each operation of the standard is done in that tool, a `SETUP.md` playbook, and a `MOVING-ISSUES.md` playbook.
 

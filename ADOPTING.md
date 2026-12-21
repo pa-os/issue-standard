@@ -17,6 +17,7 @@ Run every step in one shell, from the root of the repository that adopts the sta
    mkdir -p docs/agents
    cp "$ISSUE_STANDARD/standard/issue-standard.md" docs/agents/
    cp "$ISSUE_STANDARD/add-ons/wayfinding.md" docs/agents/   # only with the wayfinding add-on
+   cp "$ISSUE_STANDARD/add-ons/triage-labels.md" docs/agents/   # only with the triage-labels add-on
    ```
 
    Check: `ls docs/agents` lists `issue-standard.md` and every add-on you chose.
@@ -27,6 +28,7 @@ Run every step in one shell, from the root of the repository that adopts the sta
    AGENT_INSTRUCTIONS=AGENTS.md   # the file your agents load -> use CLAUDE.md for Claude
    cat "$ISSUE_STANDARD/standard/AGENTS-snippet.md" >> "$AGENT_INSTRUCTIONS"
    echo '- `docs/agents/wayfinding.md`: how `/wayfinder` maps are kept as issues.' >> "$AGENT_INSTRUCTIONS"   # only with the wayfinding add-on
+   echo '- `docs/agents/triage-labels.md`: what each role of `/triage` is under the standard.' >> "$AGENT_INSTRUCTIONS"   # only with the triage-labels add-on
    ```
 
    Check: the file has exactly one section about issues, the `## Issues` section that lists `issue-standard.md`, `issue-tracker.md` and every add-on you copied.
@@ -58,7 +60,7 @@ Before 2026-12-21, `autonomy:1` meant the agent alone and `autonomy:3` meant the
 
 1. **Tell which version the repository has.** If `autonomy-swap.txt` exists in the repository's root, an earlier update was interrupted: go on with step 2 and that file. Otherwise run `grep 'autonomy:1.*agent alone' docs/agents/issue-standard.md`. If it prints a line, the repository has the old levels. If it prints nothing, read how the repository's copy defines `autonomy:1`.
 
-   Check: `autonomy-swap.txt` exists, or `autonomy:1` is the most autonomy in the repository's copy. If it is the least, find out whether the labels of the open issues were swapped when the copy was replaced (`git log docs/agents/issue-standard.md` shows when). If they were, stop here; if not, go on with step 2.
+   Check: `autonomy-swap.txt` exists, or `autonomy:1` is the most autonomy in the repository's copy. If it is the least, find out whether the labels of the open issues were swapped when the copy was replaced (`git log docs/agents/issue-standard.md` shows when). If they were, stop here; if not, go on with step 2, but leave out the issues labelled since then: they already have the new meaning.
 
 2. **Swap the labels.** Where the tool keeps issues in each clone, share them first, as `docs/agents/issue-tracker.md` says. Unless `autonomy-swap.txt` exists, write the open issues with `autonomy:1` and those with `autonomy:3` to it as two lists, before changing any label. Then give every issue on the first list `autonomy:3` and every issue on the second `autonomy:1`, each in place of the old label. Issues with `autonomy:2` keep it.
 

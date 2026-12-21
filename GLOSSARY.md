@@ -41,7 +41,7 @@ Where an **Open** issue stands in its work: `backlog`, `ready`, `in-progress` or
 _Avoid_: Status, state (alone), column
 
 **Backlog**:
-The first **Workflow state**: the issue exists but is not yet refined; it carries `needs-triage` or `needs-info`.
+The first **Workflow state**: the issue exists but is not yet refined; it carries `needs-triage` or `needs-info`. An issue comes back to it only on new evidence that it is not ready: moved by the **Agent** on an `autonomy:3` issue or when the **Change risk** rises to high, by the **Human** on any other.
 _Avoid_: Refinement, triage, inbox
 
 **Ready**:
