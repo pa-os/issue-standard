@@ -18,6 +18,7 @@ stateDiagram-v2
     in_progress --> review: pull request
     review --> in_progress: blocking finding or returned
     in_progress --> backlog: not ready after all
+    review --> backlog: risk rose to high
     review --> [*]: merged and verified
 ```
 
@@ -47,7 +48,7 @@ The autonomy level says how far an agent may work on the issue on its own:
 | --- | --- | --- |
 | `autonomy:1` (least) | as at `autonomy:2`, on a plan approved before the issue is `ready` | approves the plan, then accepts the change |
 | `autonomy:2` | claims, implements, verifies, opens the pull request, has it reviewed | accepts the change: merges, or tells an agent to |
-| `autonomy:3` (most) | as at `autonomy:2`, then merges and closes | is not asked |
+| `autonomy:3` (most) | as at `autonomy:2`, then merges and closes | is not asked, unless the review leaves a serious finding unproven |
 
 At every level, the review is done by agents that did not build the change.
 

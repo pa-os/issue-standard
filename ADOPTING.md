@@ -58,13 +58,13 @@ Before 2026-12-21, `autonomy:1` meant the agent alone and `autonomy:3` meant the
 
 1. **Tell which version the repository has.** If `autonomy-swap.txt` exists in the repository's root, an earlier update was interrupted: go on with step 2 and that file. Otherwise run `grep 'autonomy:1.*agent alone' docs/agents/issue-standard.md`. If it prints a line, the repository has the old levels. If it prints nothing, read how the repository's copy defines `autonomy:1`.
 
-   Check: you know that `autonomy:1` is the most autonomy there. If it is the least, stop here: the repository already has the new levels.
+   Check: `autonomy-swap.txt` exists, or `autonomy:1` is the most autonomy in the repository's copy. If it is the least, find out whether the labels of the open issues were swapped when the copy was replaced (`git log docs/agents/issue-standard.md` shows when). If they were, stop here; if not, go on with step 2.
 
 2. **Swap the labels.** Where the tool keeps issues in each clone, share them first, as `docs/agents/issue-tracker.md` says. Unless `autonomy-swap.txt` exists, write the open issues with `autonomy:1` and those with `autonomy:3` to it as two lists, before changing any label. Then give every issue on the first list `autonomy:3` and every issue on the second `autonomy:1`, each in place of the old label. Issues with `autonomy:2` keep it.
 
    Check: the issues that now carry `autonomy:3` are exactly the first list, and those with `autonomy:1` the second.
 
-3. **Replace the standard.** Commit or copy the repository's `docs/agents/issue-standard.md` if git does not have its latest version. Then run steps 1 and 2 of the playbook above, which overwrite it. Carry over the changes the repository had made to its copy, and swap the levels in them. Do the same in every other file that names a level, and in the labels' descriptions where the tool has them.
+3. **Replace the standard.** Commit the repository's copies of the standard and its add-ons if git does not have their latest version. Then run steps 1 and 2 of the playbook above, which overwrite them. Carry over the changes the repository had made to its copies, and swap the levels in them. Do the same in every other file that names a level, and in the labels' descriptions where the tool has them. Create the label `needs:acceptance` where the tool needs labels created, and say in `docs/agents/issue-tracker.md` how it is set and removed.
 
    Check: every line that `git grep -n 'autonomy:[13]'` prints means the new levels.
 

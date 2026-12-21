@@ -23,6 +23,8 @@ New evidence, most often found while an issue is `in-progress`, may show that it
 - On an `autonomy:3` issue, where the human is not asked, it comments what it found and moves the issue **back to `backlog`** with `needs-triage`, or with `needs-info` when a question to someone is open. That write ends the claim.
 - On any other issue it puts the question to the human in a comment, and the issue stays `in-progress` while they clear it up. Only the human moves such an issue back to `backlog`, except when its change risk rises to high (see Autonomy levels).
 
+The part that waits for the answer may move to an issue of its own in `backlog` with `needs-info`, while the rest goes on.
+
 Instructions that name these states by `status:` labels mean the same ones: `status:backlog` is `backlog`, `status:todo` is `ready`, `status:in_progress` is `in-progress`, `status:in_review` is `review`. Their `needs:god`, a question only the human can answer, is `needs-info`.
 
 **Done** is a closed issue, never a workflow state: closed with reason `completed` and the commit that fixed it, once the work is merged and verified.
@@ -34,7 +36,7 @@ An issue carries one triage label at a time:
 - `needs-triage` or `needs-info` while in `backlog`.
 - Its **autonomy level** (`autonomy:1`, `autonomy:2` or `autonomy:3`) from the moment it leaves `backlog` until it closes or goes back to `backlog`. An issue leaves `backlog` for `ready`.
 
-`needs:acceptance` is not a triage label. An issue in `review` carries it next to its autonomy level while the change waits for the human's acceptance, and loses it when the issue goes back to `in-progress`.
+`needs:acceptance` is not a triage label. An issue in `review` carries it next to its autonomy level while the change waits for the human's acceptance, and loses it when the issue goes back to `in-progress` or `backlog`.
 
 An issue that will not be done is closed with reason `wontfix` and a comment saying why.
 
@@ -46,7 +48,7 @@ The level says how far an agent works on its own, from 1 (least) to 3 (most). Th
 
 - **`autonomy:1`, human approves the plan and the change.** As `autonomy:2`, on a plan the human approved before the issue became `ready`.
 - **`autonomy:2`, human accepts the change.** Once the review is passed, the agent adds `needs:acceptance`. The human accepts by merging the pull request or by telling an agent in words to merge it; the issue closes after the merge.
-- **`autonomy:3`, agent alone.** Once the review is passed, the agent merges the pull request and closes the issue. The human is not asked.
+- **`autonomy:3`, agent alone.** Once the review is passed, the agent merges the pull request and closes the issue. The human is not asked, unless the review leaves a serious finding unproven (see below).
 
 A review is passed when the repository's checks are green, rerun by the review, every criterion in the issue is met with proof, the change stays inside what the issue asks, and no blocking finding is open. A finding blocks when it is proven and of high or medium severity. One of that severity that is plausible but not proven sends the change to the human's acceptance at any level.
 
