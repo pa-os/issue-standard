@@ -17,11 +17,12 @@ stateDiagram-v2
     ready --> in_progress: claimed
     in_progress --> review: pull request
     review --> in_progress: blocking finding or returned
+    in_progress --> backlog: not ready after all
     review --> [*]: merged and verified
 ```
 
 - **backlog**: the issue exists but is not yet ready to work on.
-- **ready**: the issue is refined, the human has said it is ready, and it has an autonomy level. It can be worked.
+- **ready**: the issue is refined, the human has said it is ready, and it has an autonomy level. It can be worked. New evidence can send an issue back to `backlog`.
 - **in-progress**: someone has claimed the issue. Claiming comes before any work, so two agents never work the same issue.
 - **review**: a pull request is open. The label `needs:acceptance` marks one that has passed its review and waits for the human.
 
@@ -44,13 +45,13 @@ The autonomy level says how far an agent may work on the issue on its own:
 
 | Level | The agent | The human |
 | --- | --- | --- |
-| `autonomy:1` (least) | plans, and once the plan is approved works as at `autonomy:2` | approves the plan, then accepts the change |
+| `autonomy:1` (least) | as at `autonomy:2`, on a plan approved before the issue is `ready` | approves the plan, then accepts the change |
 | `autonomy:2` | claims, implements, verifies, opens the pull request, has it reviewed | accepts the change: merges, or tells an agent to |
 | `autonomy:3` (most) | as at `autonomy:2`, then merges and closes | is not asked |
 
 At every level, the review is done by agents that did not build the change.
 
-The **change risk** sets the highest level an issue may have: high risk allows `autonomy:1`, medium `autonomy:2`, low `autonomy:3`. [The standard](standard/issue-standard.md#autonomy-levels) lists what counts as which. The human may name a lower level. An agent lowers the level when the work turns out riskier than thought, and explains why in a comment; it never raises it.
+The **change risk** sets the highest level an issue may have: high risk allows `autonomy:1`, medium `autonomy:2`, low `autonomy:3`. [The standard](standard/issue-standard.md#autonomy-levels) lists what counts as which. The human may name a lower level. An agent lowers the level when the work turns out riskier than thought, and explains why in a comment; it never raises it. When the risk rises to high, the issue goes back to `backlog` for a plan.
 
 Until 2026-12-21 the numbers ran the other way. A repository that adopted the standard before then follows [Updating from before 2026-12-21](ADOPTING.md#updating-from-before-2026-12-21).
 
@@ -76,7 +77,7 @@ flowchart TB
 
 In this example only sub-issue 2 is on the frontier. Its blocker, sub-issue 1, is closed. Sub-issue 3 is still blocked by sub-issue 2, and sub-issue 4 is not ready yet.
 
-An agent takes sub-issues from the frontier when the human, or a session leading the agent, assigns them. `autonomy:1` sub-issues wait until the human has approved their plan.
+An agent takes sub-issues from the frontier when the human, or a session leading the agent, assigns them.
 
 When every sub-issue of a spec is closed, the feature ends in two steps:
 

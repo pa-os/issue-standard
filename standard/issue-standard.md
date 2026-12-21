@@ -14,11 +14,16 @@ How this repository's issues are organised and worked, whatever tool holds them.
 
 `backlog`, `ready`, `in-progress`, `review`, in that order. A new issue starts in `backlog`.
 
-An issue is ready when its description says what is wanted and why, the criteria it is checked against, what is out of scope, which decisions are made, and its change risk with the reason, and the human says it is ready.
+An issue is ready when its description says what is wanted and why, the criteria it is checked against, what is out of scope, which decisions are made, and its change risk with the reason, and the human says it is ready. For `autonomy:1` the description also holds the plan, with a way to undo the change; the human's "ready" approves it.
 
 A review finding that blocks the merge, or a change the human returns, sends the issue from `review` back to `in-progress`.
 
-Instructions that name these states by `status:` labels mean the same ones: `status:backlog` is `backlog`, `status:todo` is `ready`, `status:in_progress` is `in-progress`, `status:in_review` is `review`. Their `needs:god` is `needs-info`.
+New evidence, most often found while an issue is `in-progress`, may show that it is not ready after all, or that it needs something only the human can give. The agent first tries to answer the question the evidence raises itself. When it cannot:
+
+- On an `autonomy:3` issue, where the human is not asked, it comments what it found and moves the issue **back to `backlog`** with `needs-triage`, or with `needs-info` when a question to someone is open. That write ends the claim.
+- On any other issue it puts the question to the human in a comment, and the issue stays `in-progress` while they clear it up. Only the human moves such an issue back to `backlog`, except when its change risk rises to high (see Autonomy levels).
+
+Instructions that name these states by `status:` labels mean the same ones: `status:backlog` is `backlog`, `status:todo` is `ready`, `status:in_progress` is `in-progress`, `status:in_review` is `review`. Their `needs:god`, a question only the human can answer, is `needs-info`.
 
 **Done** is a closed issue, never a workflow state: closed with reason `completed` and the commit that fixed it, once the work is merged and verified.
 
@@ -27,9 +32,9 @@ Instructions that name these states by `status:` labels mean the same ones: `sta
 An issue carries one triage label at a time:
 
 - `needs-triage` or `needs-info` while in `backlog`.
-- Its **autonomy level** (`autonomy:1`, `autonomy:2` or `autonomy:3`) from the moment it leaves `backlog` until it closes. An issue leaves `backlog` for `ready`.
+- Its **autonomy level** (`autonomy:1`, `autonomy:2` or `autonomy:3`) from the moment it leaves `backlog` until it closes or goes back to `backlog`. An issue leaves `backlog` for `ready`.
 
-`needs:acceptance` is not a triage label. An issue in `review` carries it next to its autonomy level while the change waits for the human's acceptance, and loses it when the issue closes or goes back to `in-progress`.
+`needs:acceptance` is not a triage label. An issue in `review` carries it next to its autonomy level while the change waits for the human's acceptance, and loses it when the issue goes back to `in-progress`.
 
 An issue that will not be done is closed with reason `wontfix` and a comment saying why.
 
@@ -39,11 +44,11 @@ A change of workflow state and a change of triage label are one write, which rem
 
 The level says how far an agent works on its own, from 1 (least) to 3 (most). The agent working an issue follows its level from claim to close. At every level it claims the issue, implements and verifies, opens a pull request, moves the issue to `review`, and has the change reviewed by agents that did not build it, each in a fresh context. The levels differ in what the human does:
 
-- **`autonomy:1`, human approves the plan and the change.** As `autonomy:2`, and the work starts only on a plan the human has approved. The plan says how to undo the change.
+- **`autonomy:1`, human approves the plan and the change.** As `autonomy:2`, on a plan the human approved before the issue became `ready`.
 - **`autonomy:2`, human accepts the change.** Once the review is passed, the agent adds `needs:acceptance`. The human accepts by merging the pull request or by telling an agent in words to merge it; the issue closes after the merge.
 - **`autonomy:3`, agent alone.** Once the review is passed, the agent merges the pull request and closes the issue. The human is not asked.
 
-A review is passed when the repository's checks are green, every criterion in the issue is met with proof, and no blocking finding is open.
+A review is passed when the repository's checks are green, rerun by the review, every criterion in the issue is met with proof, the change stays inside what the issue asks, and no blocking finding is open. A finding blocks when it is proven and of high or medium severity. One of that severity that is plausible but not proven sends the change to the human's acceptance at any level.
 
 The **change risk** sets the highest level an issue may have. The highest matching row counts, and a doubt between two rows goes to the higher one:
 
@@ -55,13 +60,13 @@ The **change risk** sets the highest level an issue may have. The highest matchi
 
 A change whose merge deploys to production gets at most `autonomy:2`.
 
-When the human says an issue is ready, the agent gives it the highest level its change risk allows, or the lower one the human names. The review derives the change risk again from the change itself. When the work or the review shows a higher risk, the agent lowers the level to match, with a comment saying why; at `autonomy:1` it then stops until the human has approved a plan. An agent never raises a level.
+When the human says an issue is ready, the agent gives it the highest level its change risk allows, or the lower one the human names. The review derives the change risk again from the change itself. When the work or the review shows a higher risk, the agent lowers the level to match, with a comment saying why. When the risk rises to high, there is no approved plan yet, so the agent stops and moves the issue back to `backlog` with `needs-info` instead. An agent never raises a level; the human may, up to what the change risk allows.
 
 **Claiming** an issue moves it to `in-progress`, before any work on it.
 
 ## Frontier
 
-The frontier of a parent issue is its open children in `ready` with no open blocker, first by rank, then oldest. An agent takes an issue from it when the human, or a session leading the agent, assigns it that issue or the frontier. An `autonomy:1` issue waits until the human has approved its plan.
+The frontier of a parent issue is its open children in `ready` with no open blocker, first by rank, then oldest. An agent takes an issue from it when the human, or a session leading the agent, assigns it that issue or the frontier.
 
 ## Closing a feature
 

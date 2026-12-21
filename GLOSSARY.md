@@ -53,7 +53,7 @@ The **Workflow state** of a **Claimed** issue being worked.
 _Avoid_: Doing, active, started
 
 **Review**:
-The **Workflow state** of an issue whose pull request is open; it names the state, not the act of reviewing code.
+The **Workflow state** of an issue whose pull request is open; `review` names this state; "the review" is the check of the change by **Agents** that did not build it.
 _Avoid_: In review, PR open
 
 **Open** / **Closed**:

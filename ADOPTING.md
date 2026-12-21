@@ -54,22 +54,24 @@ Run every step in one shell, from the root of the repository that adopts the sta
 
 ## Updating from before 2026-12-21
 
-Before 2026-12-21, `autonomy:1` meant the agent alone and `autonomy:3` meant the human on each step. Now `autonomy:3` is the agent alone. An issue that keeps its old label gets the opposite of what the human chose, so change the labels and the standard together, while no agent works in the repository.
+Before 2026-12-21, `autonomy:1` meant the agent alone and `autonomy:3` meant the human on each step. Now `autonomy:3` is the agent alone. An issue that keeps its old label gets the opposite of what the human chose, so change the labels and the standard together, while no agent works in the repository. The level where the human agreed to each step no longer exists; `autonomy:1` is the nearest.
 
-1. **Tell which version the repository has.**
+1. **Tell which version the repository has.** If `autonomy-swap.txt` exists in the repository's root, an earlier update was interrupted: go on with step 2 and that file. Otherwise run `grep 'autonomy:1.*agent alone' docs/agents/issue-standard.md`. If it prints a line, the repository has the old levels. If it prints nothing, read how the repository's copy defines `autonomy:1`.
 
-   Check: `grep 'autonomy:1.*agent alone' docs/agents/issue-standard.md` prints a line. If it prints nothing, the repository already has the new levels; stop here, because a second swap would undo the first.
+   Check: you know that `autonomy:1` is the most autonomy there. If it is the least, stop here: the repository already has the new levels.
 
-2. **Swap the labels.** List the open issues with `autonomy:1` and those with `autonomy:3` before changing any. Then give the first list `autonomy:3` and the second `autonomy:1`, each in place of the old label. Issues with `autonomy:2` keep it.
+2. **Swap the labels.** Where the tool keeps issues in each clone, share them first, as `docs/agents/issue-tracker.md` says. Unless `autonomy-swap.txt` exists, write the open issues with `autonomy:1` and those with `autonomy:3` to it as two lists, before changing any label. Then give every issue on the first list `autonomy:3` and every issue on the second `autonomy:1`, each in place of the old label. Issues with `autonomy:2` keep it.
 
    Check: the issues that now carry `autonomy:3` are exactly the first list, and those with `autonomy:1` the second.
 
-3. **Replace the standard.** Run steps 1 and 2 of the playbook above. If the repository changed its copy of the standard, carry those changes over and swap the levels in them. Do the same in every other file that names a level, such as `docs/agents/issue-tracker.md`.
+3. **Replace the standard.** Commit or copy the repository's `docs/agents/issue-standard.md` if git does not have its latest version. Then run steps 1 and 2 of the playbook above, which overwrite it. Carry over the changes the repository had made to its copy, and swap the levels in them. Do the same in every other file that names a level, and in the labels' descriptions where the tool has them.
 
-   Check: the command in step 1 prints nothing, and every line that `grep -rn 'autonomy:[13]' docs/agents` prints means the new levels.
+   Check: every line that `git grep -n 'autonomy:[13]'` prints means the new levels.
 
-4. **Check each level against the change risk** the standard now defines, and lower the ones that are too high.
+4. **Check each open issue against the new standard.** Lower the levels that are higher than the change risk allows. Give `needs:acceptance` to each issue in `review` whose change has passed its review and waits for the human. Move an `autonomy:1` issue without an approved plan back to `backlog` with `needs-info`.
 
    Check: no open issue has a higher level than its change risk allows.
 
-5. **Commit** `docs/agents/`.
+5. **Commit** every file you changed, share the issues again where the tool keeps them in each clone, and delete `autonomy-swap.txt`.
+
+   Check: `git status --short` shows none of those files.
