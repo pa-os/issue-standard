@@ -54,8 +54,6 @@ The autonomy level says how far an agent may work on the issue on its own:
 
 The **change risk** sets the highest level an issue may have: high risk allows `autonomy:1`, medium `autonomy:2`, low `autonomy:3`. [The standard](standard/issue-standard.md#autonomy-levels) lists what counts as which. The human may name a lower level. An agent lowers the level when the work turns out riskier than thought, and explains why in a comment; it never raises it.
 
-Until 2026-12-21 the numbers ran the other way. A repository that adopted the standard before then follows [Updating from before 2026-12-21](ADOPTING.md#updating-from-before-2026-12-21).
-
 ## Specs, sub-issues and the frontier
 
 A feature is a **spec**: an issue labelled `spec` whose description holds the specification. Because a spec is itself an issue, the feature's work lives in its **sub-issues**: its child issues. Each sub-issue has a **rank**, its place in the sequence the sub-issues are to be worked in, and may be blocked by other issues.
