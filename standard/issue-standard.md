@@ -14,16 +14,22 @@ How this repository's issues are organised and worked, whatever tool holds them.
 
 `backlog`, `ready`, `in-progress`, `review`, in that order. A new issue starts in `backlog`.
 
-An issue is ready when its description says what is wanted and why, the criteria it is checked against, what is out of scope, which decisions are made, and its change risk with the reason, and the human says it is ready. For `autonomy:1` the description also holds the plan, with a way to undo the change; the human's "ready" approves it.
+An issue is ready when its description says what is wanted and why, the criteria it is checked against, edge and error cases included, what is out of scope, which decisions are made, and its change risk with the reason, and the human says it is ready. Where it applies, the description also holds:
 
-A proven review finding of medium or high severity, or a change the human returns, sends the issue from `review` back to `in-progress`.
+- for a change users will see, examples of the new behaviour and its design;
+- for an architecture decision, the text of the decision record;
+- for a high change risk, the plan, with a way to undo the change;
+- for a new path for data to leave the system, which data goes where.
 
-New evidence, most often found while an issue is `in-progress`, may show that it is not ready after all, or that it needs something only the human can give. The agent first tries to answer the question the evidence raises itself. When it cannot:
+The human's "ready" approves them. Before it, an agent in a fresh context reads the description against the current default branch and lists what it would have to ask; the description answers each of those questions.
 
-- On an `autonomy:3` issue it comments what it found and moves the issue **back to `backlog`** with `needs-triage`, or with `needs-info` when a question to someone is open. That write ends the claim.
-- On any other issue it puts the question to the human in a comment, and the issue stays `in-progress` while they clear it up. Only the human moves such an issue back to `backlog`, except when its change risk rises to high.
+A blocking finding, or a change the human returns, sends the issue from `review` back to `in-progress`. A blocking finding still open after three rounds of review is a question for the human.
 
-The part that waits for the answer may move to an issue of its own in `backlog` with `needs-info`, while the rest goes on.
+New evidence, most often found while an issue is `in-progress`, may show that it is not ready after all, or that it needs something only the human can give. The agent first tries to answer the question the evidence raises itself, and records what it decides that way, with its source, in the pull request description. When it cannot, it states four things: what stopped, the evidence, what it recommends and what waits. It finishes every part that does not depend on the answer.
+
+- In a session with the human, it asks there.
+- Otherwise the part that waits moves to an issue of its own in `backlog` with `needs-info`, whose description opens with the four.
+- When the whole issue waits, it moves **back to `backlog`** itself with `needs-info`, the four in a comment. That write ends the claim.
 
 Where instructions name these states by `status:` labels, `status:backlog` is `backlog`, `status:todo` is `ready`, `status:in_progress` is `in-progress`, `status:in_review` is `review`. Their `needs:god`, a question only the human can answer, is `needs-info`.
 
@@ -44,13 +50,27 @@ A change of workflow state and a change of triage label are one write, which rem
 
 ## Autonomy levels
 
-The level says how far an agent works on its own, from 1 (least) to 3 (most). The agent working an issue follows its level from claim to close. At every level it claims the issue, implements and verifies, opens a pull request, moves the issue to `review`, and has the change reviewed by agents that did not build it, each in a fresh context. The levels differ in what the human does:
+The level says how far an agent works on its own, from 1 (least) to 3 (most). The agent working an issue follows its level from claim to close. At every level it claims the issue, implements and verifies it, opens a pull request once the repository's fast checks pass, moves the issue to `review`, and has the change reviewed by an agent that did not build it, in a fresh context. The fast checks are those the repository requires before every pull request. The levels differ in what the human does:
 
 - **`autonomy:1`, human approves the plan and accepts the change.** As `autonomy:2`, on the plan in the description.
 - **`autonomy:2`, human accepts the change.** Once the review is passed, the human accepts by merging the pull request or by telling an agent in words to merge it; the issue closes after the merge.
 - **`autonomy:3`, agent alone.** Once the review is passed, the agent merges the pull request and closes the issue.
 
-A review is passed when the repository's checks are green, rerun by the review, every criterion in the issue is met with proof, the change stays inside what the issue asks, and no finding of medium or high severity is open. When the only ones open are plausible but not proven, the change goes to the human's acceptance at any level.
+A review is passed only when:
+
+- the fast checks pass, rerun by the review, and the pull request's pipeline, where it has one, is green;
+- every criterion in the issue is met, each with its proof;
+- the change stays inside what the issue asks, and the rules and settings agents work under change only where the issue names it;
+- no blocking finding is open;
+- the pull request description matches the last commit.
+
+A finding is **blocking** when it shows that the change breaks one of these:
+
+- what the issue asks;
+- a standing rule of the repository: its agent instructions, coding standards, glossary or decision records;
+- basic quality. The change has no defect that can be reproduced. Where the repository has automated tests, behaviour it adds or alters has a test that fails when that behaviour is broken, and an existing test is removed or weakened only where the issue changes the behaviour it covers. Every statement that describes the repository stays true; one that was already false does not block.
+
+It shows this with a proof someone else can check: a failing test, a command with its output, or the quoted rule next to the line that breaks it. Every other finding is a remark: it goes into the pull request description, and the change can merge with it open. Severity decides neither. Where the repository has no automated tests, the pull request description says so. The review's result is a comment on the pull request.
 
 The **change risk** sets the highest level an issue may have. The highest matching row counts, and a doubt between two rows goes to the higher one:
 

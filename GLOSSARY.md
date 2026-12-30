@@ -41,7 +41,7 @@ Where an **Open** issue stands in its work: `backlog`, `ready`, `in-progress` or
 _Avoid_: Status, state (alone), column
 
 **Backlog**:
-The first **Workflow state**: the issue exists but is not yet refined; it carries `needs-triage` or `needs-info`. An issue comes back to it only on new evidence that it is not ready.
+The first **Workflow state**: the issue exists but is not yet refined; it carries `needs-triage` or `needs-info`. An issue comes back to it only when all of it waits for the **Human**'s answer, or its **Change risk** rises to high.
 _Avoid_: Refinement, triage, inbox
 
 **Ready**:
@@ -53,7 +53,7 @@ The **Workflow state** of a **Claimed** issue being worked.
 _Avoid_: Doing, active, started
 
 **Review**:
-The **Workflow state** of an issue whose pull request is open. "The review" is the check of the change by **Agents** that did not build it.
+The **Workflow state** of an issue whose pull request is open. "The review" is the check of the change by an **Agent** that did not build it, in a fresh context.
 _Avoid_: In review, PR open
 
 **Open** / **Closed**:
@@ -82,6 +82,18 @@ _Avoid_: Mode, permission level, trust level
 **Change risk**:
 How much a change can break: low, medium or high. It follows from what the change touches.
 _Avoid_: Risk level, criticality, priority
+
+**Fast checks**:
+The checks a repository requires before every pull request. The review runs them again.
+_Avoid_: Checks (alone), pipeline
+
+**Blocking finding**:
+A finding of the review that shows, with a proof someone else can check, that the change breaks what the **Issue** asks, a standing rule of the repository or basic quality. Any other finding is a **Remark**, whatever its severity.
+_Avoid_: Serious finding, high-severity finding
+
+**Remark**:
+A finding of the review that is not blocking: the change can merge with it open.
+_Avoid_: Nit, minor finding
 
 **Acceptance**:
 The **Human**'s yes to a reviewed change: they merge the pull request or tell an **Agent** in words to merge it.
