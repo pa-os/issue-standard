@@ -1,8 +1,10 @@
 # issue-standard
 
-My standard for organising and working a repository's issues, for humans and AI agents alike. It is independent of the tool that holds the issues. Every repository that adopts it uses the same workflow states, labels and rules. An agent that knows the standard can work issues in any of those repositories.
+My standard for organising a repository's issues, for humans and AI agents alike. It is independent of the tool that holds the issues. Every repository that adopts it uses the same workflow states, labels and rules. An agent that knows the standard can work issues in any of those repositories.
 
 This page gives an overview. The full rules are in [standard/issue-standard.md](standard/issue-standard.md).
+
+The standard is about the issues only. How the work on them is done (when an issue is ready, what the human decides, how a change is reviewed and merged) belongs in a working agreement of your own.
 
 ## Workflow
 
@@ -16,9 +18,9 @@ stateDiagram-v2
     backlog --> ready: refined
     ready --> in_progress: claimed
     in_progress --> review: pull request
-    review --> in_progress: blocking finding, or returned
-    in_progress --> backlog: waits for the human
-    review --> backlog: waits for the human
+    review --> in_progress: needs more work
+    in_progress --> backlog: not ready, or waits
+    review --> backlog: not ready, or waits
     review --> [*]: merged and verified
 ```
 
@@ -27,7 +29,7 @@ stateDiagram-v2
 - **in-progress**: someone has claimed the issue. Claiming comes before any work, so two agents never work the same issue.
 - **review**: a pull request is open. The label `needs:acceptance` marks one that waits for the human's acceptance.
 
-An issue goes back to `backlog` when all of it waits for an answer only the human may give, such as the plan it needs once its change risk rises to high. The standard lists these questions; the agent decides every other one itself. When only a part waits, that part moves to an issue of its own in `backlog` and the rest goes on. In a session with the human, the agent asks there.
+An issue goes back to `backlog` when it turns out not to be ready or all of it waits for an answer.
 
 Done is not a workflow state. A finished issue is closed with reason `completed` and the commit that fixed it. An issue that will not be done is closed with reason `wontfix` and a comment saying why. Closed issues are never deleted.
 
@@ -44,15 +46,15 @@ When an issue moves to `ready`, its triage label is replaced by an autonomy leve
 
 ## Autonomy levels
 
-The autonomy level says how far an agent may work on the issue on its own:
+The autonomy level says how far an agent works on the issue alone:
 
-| Level | The agent | The human |
-| --- | --- | --- |
-| `autonomy:1` (least) | as at `autonomy:2`, on a plan approved before the issue is `ready` | approves the plan, then accepts the change |
-| `autonomy:2` | claims, implements, verifies, opens the pull request, has it reviewed by an agent that did not build it | accepts the change: merges, or tells an agent to |
-| `autonomy:3` (most) | as at `autonomy:2`, then merges and closes | is asked only the questions the standard keeps for the human |
+| Level | The human |
+| --- | --- |
+| `autonomy:1` (least) | approves the plan and accepts the change |
+| `autonomy:2` | accepts the change |
+| `autonomy:3` (most) | is needed for neither: the agent works alone |
 
-The **change risk** sets the highest level an issue may have: high risk allows `autonomy:1`, medium `autonomy:2`, low `autonomy:3`. [The standard](standard/issue-standard.md#autonomy-levels) lists what counts as which. The human may name a lower level. An agent lowers the level when the work turns out riskier than thought, and explains why in a comment; it never raises it.
+Which level an issue gets is a matter for the working agreement.
 
 ## Specs, sub-issues and the frontier
 
@@ -75,8 +77,6 @@ flowchart TB
 ```
 
 In this example only sub-issue 2 is on the frontier. Its blocker, sub-issue 1, is closed. Sub-issue 3 is still blocked by sub-issue 2, and sub-issue 4 is not ready yet.
-
-An agent takes sub-issues from the frontier when the human, or a session leading the agent, assigns them.
 
 When every sub-issue of a spec is closed, the feature ends in two steps:
 

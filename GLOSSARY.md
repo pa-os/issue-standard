@@ -1,11 +1,11 @@
 # Issue standard
 
-The language of the issue standard: how a repository's issues are organised and worked, by humans and agents alike, whatever tool holds them.
+The language of the issue standard: how a repository's issues are organised, for humans and agents alike, whatever tool holds them.
 
 ## People
 
 **Human**:
-The person who owns the repository's decisions: says when an issue is **Ready**, gives **Acceptance** and is the only one who may raise an **Autonomy level**.
+The person who owns the repository's decisions: says when an issue is **Ready** and gives **Acceptance**.
 _Avoid_: User, owner, maintainer
 
 **Agent**:
@@ -41,7 +41,7 @@ Where an **Open** issue stands in its work: `backlog`, `ready`, `in-progress` or
 _Avoid_: Status, state (alone), column
 
 **Backlog**:
-The first **Workflow state**: the issue exists but is not yet refined; it carries `needs-triage` or `needs-info`. An issue comes back to it only when all of it waits for the **Human**'s answer.
+The first **Workflow state**: the issue exists but is not yet refined; it carries `needs-triage` or `needs-info`. An issue comes back to it when it turns out not to be ready or all of it waits for an answer.
 _Avoid_: Refinement, triage, inbox
 
 **Ready**:
@@ -53,7 +53,7 @@ The **Workflow state** of a **Claimed** issue being worked.
 _Avoid_: Doing, active, started
 
 **Review**:
-The **Workflow state** of an issue whose pull request is open. "The review" is the check of the change by an **Agent** that did not build it, in a fresh context.
+The **Workflow state** of an issue whose change is finished. The pull request is being reviewed or waits for **Acceptance**.
 _Avoid_: In review, PR open
 
 **Open** / **Closed**:
@@ -76,24 +76,8 @@ _Avoid_: Assign, pick up, take
 The one label that says what an issue needs next: `needs-triage` or `needs-info` in **Backlog**, its **Autonomy level** from **Ready** until it closes or goes back to **Backlog**.
 
 **Autonomy level**:
-How far an **Agent** works an issue on its own, from 1 (least) to 3 (most): `autonomy:1` the **Human** approves the plan and gives **Acceptance**, `autonomy:2` the **Human** gives **Acceptance**, `autonomy:3` agent alone. The **Change risk** sets the highest level allowed.
+How far an **Agent** works an issue on its own, from 1 (least) to 3 (most): `autonomy:1` the **Human** approves the plan and gives **Acceptance**, `autonomy:2` the **Human** gives **Acceptance**, `autonomy:3` agent alone. The **Working agreement** says which level an issue gets.
 _Avoid_: Mode, permission level, trust level
-
-**Change risk**:
-How much a change can break: low, medium or high. It follows from what the change touches.
-_Avoid_: Risk level, criticality, priority
-
-**Fast checks**:
-The checks a repository requires before every pull request. The review runs them again.
-_Avoid_: Checks (alone), pipeline
-
-**Blocking finding**:
-A finding of the review that shows, with a proof someone else can check, that the change breaks what the **Issue** asks, a standing rule of the repository or basic quality. Any other finding is a **Remark**, whatever its severity.
-_Avoid_: Serious finding, high-severity finding
-
-**Remark**:
-A finding of the review that is not blocking: the change can merge with it open.
-_Avoid_: Nit, minor finding
 
 **Acceptance**:
 The **Human**'s yes to a reviewed change: they merge the pull request or tell an **Agent** in words to merge it.
@@ -107,7 +91,11 @@ _Avoid_: Ready set, ready work, next up, queue
 Carrying what still matters from a finished **Spec** and its **Sub-issues** into the repository's lasting documentation, before the spec closes.
 _Avoid_: Retro, archive, cleanup
 
-## Extending the standard
+## Around the standard
+
+**Working agreement**:
+A repository's own rules for the work on its **Issues**: when one is **Ready**, what the **Human** decides, how a change is reviewed and when it may merge. The standard leaves these to it; the repository's agent instructions name it.
+_Avoid_: Process, workflow
 
 **Binding**:
 The mapping of the standard's operations onto one issue tool, kept in that repository's `docs/agents/issue-tracker.md`.
