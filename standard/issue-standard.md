@@ -94,7 +94,7 @@ The **change risk** sets the highest level an issue may have. The highest matchi
 
 A change whose merge deploys to production gets at most `autonomy:2`.
 
-When the human says an issue is ready, the agent gives it the highest level its change risk allows, or the lower one the human names. The review derives the change risk again from the change itself. When the work or the review shows a higher risk, the agent lowers the level to match, with a comment saying why. A rise to high is a question for the human instead, as Workflow states says: the part that needs the plan waits. Only the human raises a level.
+When the human says an issue is ready, the agent gives it the highest level its change risk allows, or the lower one the human names. The review derives the change risk again from the change itself. When the work or the review shows a higher risk, the agent lowers the level of the issue that holds the riskier work to match, with a comment saying why. A rise to high is also a question for the human, as Workflow states says: the part that needs the plan waits. Only the human raises a level.
 
 **Claiming** an issue moves it to `in-progress`, before any work on it.
 
