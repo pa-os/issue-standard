@@ -25,7 +25,7 @@ An open issue is in exactly one state. A new one starts in `backlog`.
 
 An issue moves through them in that order. It goes from `review` back to `in-progress` when its change needs more work, and from any state back to `backlog` when it turns out not to be ready or all of it waits for an answer.
 
-**Claiming** an issue moves it to `in-progress`, before any work on it. A move back to `backlog` ends the claim.
+**Claiming** an issue moves it to `in-progress`, before any work on it. A move back to `backlog` ends the claim, and a comment says why.
 
 Where instructions name these states by `status:` labels, `status:backlog` is `backlog`, `status:todo` is `ready`, `status:in_progress` is `in-progress`, `status:in_review` is `review`. Their `needs:god`, a question only the human can answer, is `needs-info`. `needs:acceptance` and the `autonomy:` labels are the same in both.
 

@@ -19,13 +19,14 @@ stateDiagram-v2
     ready --> in_progress: claimed
     in_progress --> review: pull request
     review --> in_progress: needs more work
+    ready --> backlog: not ready, or waits
     in_progress --> backlog: not ready, or waits
     review --> backlog: not ready, or waits
     review --> [*]: merged and verified
 ```
 
 - **backlog**: the issue exists but is not yet ready to work on.
-- **ready**: the issue is refined, the human has said it is ready, and it has an autonomy level. It can be worked.
+- **ready**: the issue is refined and has an autonomy level. It can be worked.
 - **in-progress**: someone has claimed the issue. Claiming comes before any work, so two agents never work the same issue.
 - **review**: a pull request is open. The label `needs:acceptance` marks one that waits for the human's acceptance.
 

@@ -5,7 +5,7 @@ The language of the issue standard: how a repository's issues are organised, for
 ## People
 
 **Human**:
-The person who owns the repository's decisions: says when an issue is **Ready** and gives **Acceptance**.
+The person who owns the repository's decisions and gives **Acceptance**.
 _Avoid_: User, owner, maintainer
 
 **Agent**:
