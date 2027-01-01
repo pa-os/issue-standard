@@ -76,7 +76,7 @@ _Avoid_: Assign, pick up, take
 The one label that says what an issue needs next: `needs-triage` or `needs-info` in **Backlog**, its **Autonomy level** from **Ready** until it closes or goes back to **Backlog**.
 
 **Autonomy level**:
-How far an **Agent** works an issue on its own, from 1 (least) to 3 (most): `autonomy:1` the **Human** approves the plan and gives **Acceptance**, `autonomy:2` the **Human** gives **Acceptance**, `autonomy:3` agent alone. The **Working agreement** says which level an issue gets; once it is set, only the **Human** raises it.
+How far an **Agent** works an issue on its own, from 1 (least) to 3 (most): `autonomy:1` the **Human** approves the plan and gives **Acceptance**, `autonomy:2` the **Human** gives **Acceptance**, `autonomy:3` agent alone. The **Working contract** says which level an issue gets; once it is set, only the **Human** raises it.
 _Avoid_: Mode, permission level, trust level
 
 **Acceptance**:
@@ -93,9 +93,9 @@ _Avoid_: Retro, archive, cleanup
 
 ## Around the standard
 
-**Working agreement**:
+**Working contract**:
 A repository's own rules for the work on its **Issues**: when one is **Ready**, what the **Human** decides, how a change is reviewed and when it may merge. The standard leaves these to it; the repository's agent instructions name it.
-_Avoid_: Process, workflow
+_Avoid_: Working agreement, process, workflow
 
 **Binding**:
 The mapping of the standard's operations onto one issue tool, kept in that repository's `docs/agents/issue-tracker.md`.

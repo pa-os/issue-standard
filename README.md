@@ -4,7 +4,7 @@ My standard for organising a repository's issues, for humans and AI agents alike
 
 This page gives an overview. The full rules are in [standard/issue-standard.md](standard/issue-standard.md).
 
-The standard is about the issues only. How the work on them is done (when an issue is ready, what the human decides, how a change is reviewed and merged) belongs in a working agreement of your own.
+The standard is about the issues only. How the work on them is done (when an issue is ready, what the human decides, how a change is reviewed and merged) belongs in a working contract of your own.
 
 ## Workflow
 
@@ -55,7 +55,7 @@ The autonomy level says how far an agent works on the issue alone:
 | `autonomy:2` | accepts the change |
 | `autonomy:3` (most) | is needed for neither: the agent works alone |
 
-Which level an issue gets is a matter for the working agreement. Once it is set, only the human raises it.
+Which level an issue gets is a matter for the working contract. Once it is set, only the human raises it.
 
 ## Specs, sub-issues and the frontier
 
