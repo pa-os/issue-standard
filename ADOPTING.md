@@ -22,7 +22,7 @@ Run every step in one shell, from the root of the repository that adopts the sta
 
    Check: `ls docs/agents` lists `issue-standard.md` and every add-on you chose.
 
-3. **Point agents at the standard** in the instructions file your agents load, such as `AGENTS.md` or `CLAUDE.md`. If that file already has a section on issues or an issue tracker, delete that section. Then append the standard's section, and a line for each add-on you copied:
+3. **Point agents at the standard** in the instructions file your agents load, such as `AGENTS.md` or `CLAUDE.md`. If that file already has a section on issues or an issue tracker, delete that section, but keep any rules in it for how the work is done: they belong to the working agreement named below. Then append the standard's section, and a line for each add-on you copied:
 
    ```sh
    AGENT_INSTRUCTIONS=AGENTS.md   # the file your agents load -> use CLAUDE.md for Claude
@@ -32,6 +32,10 @@ Run every step in one shell, from the root of the repository that adopts the sta
    ```
 
    Check: the file has exactly one section about issues, the `## Issues` section that lists `issue-standard.md`, `issue-tracker.md` and every add-on you copied.
+
+   Name the repository's working agreement in the same file: the rules for when an issue is ready, what the human decides, how a change is reviewed and when it may merge. The standard leaves these open.
+
+   Check: the file names the working agreement, or states those rules itself.
 
 4. **Set up the binding** for your issue tool by following its `SETUP.md`, for example [git-native-issuez](bindings/git-native-issuez/SETUP.md).
 

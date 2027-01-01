@@ -1,12 +1,12 @@
 # Triage labels
 
-An optional add-on to the issue standard (`issue-standard.md`) for Matt Pocock's [`triage` skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/triage), which reads this file to learn what its roles are called here. The rules for triage labels and autonomy levels are in the standard; this file only says what the skill's roles are under them.
+An optional add-on to the issue standard (`issue-standard.md`) for Matt Pocock's [`triage` skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/triage), which reads this file to learn what its roles are called here. What the triage labels and autonomy levels mean is in the standard; this file only says what the skill's roles are under them.
 
 | State role in the skill | An issue has it when | To apply it |
 | --- | --- | --- |
 | `needs-triage` | it is open and carries `needs-triage` | put it in `backlog` with `needs-triage`; an issue that has left `backlog` goes back only as the standard says under Workflow states |
 | `needs-info` | it is open and carries `needs-info` | put it in `backlog` with `needs-info` |
-| `ready-for-agent` | it is open and carries an autonomy level | once it meets the standard's conditions for `ready`, move it there with its autonomy level |
+| `ready-for-agent` | it is open and carries an autonomy level | once it is ready by the working agreement, move it there with its autonomy level |
 | `wontfix` | it is closed with reason `wontfix` | close it with reason `wontfix` and a comment saying why, the way `issue-tracker.md` gives for the tool |
 
 - Applying a role replaces the triage label the issue carried, in the same write as the change of workflow state, as the standard says. An issue so carries one state role at a time.
