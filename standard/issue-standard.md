@@ -41,6 +41,8 @@ An issue carries one triage label at a time:
   - `autonomy:2`: the human accepts the change.
   - `autonomy:3`: the agent works alone.
 
+  Once a level is set, only the human raises it.
+
 An issue in `review` also carries `needs:acceptance` while the change waits for the human's acceptance, and loses it when it goes back to `in-progress` or `backlog`.
 
 An issue that will not be done is closed with reason `wontfix` and a comment saying why.

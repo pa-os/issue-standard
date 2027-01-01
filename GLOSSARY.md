@@ -76,7 +76,7 @@ _Avoid_: Assign, pick up, take
 The one label that says what an issue needs next: `needs-triage` or `needs-info` in **Backlog**, its **Autonomy level** from **Ready** until it closes or goes back to **Backlog**.
 
 **Autonomy level**:
-How far an **Agent** works an issue on its own, from 1 (least) to 3 (most): `autonomy:1` the **Human** approves the plan and gives **Acceptance**, `autonomy:2` the **Human** gives **Acceptance**, `autonomy:3` agent alone. The **Working agreement** says which level an issue gets.
+How far an **Agent** works an issue on its own, from 1 (least) to 3 (most): `autonomy:1` the **Human** approves the plan and gives **Acceptance**, `autonomy:2` the **Human** gives **Acceptance**, `autonomy:3` agent alone. The **Working agreement** says which level an issue gets; once it is set, only the **Human** raises it.
 _Avoid_: Mode, permission level, trust level
 
 **Acceptance**:

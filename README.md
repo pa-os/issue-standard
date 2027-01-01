@@ -55,7 +55,7 @@ The autonomy level says how far an agent works on the issue alone:
 | `autonomy:2` | accepts the change |
 | `autonomy:3` (most) | is needed for neither: the agent works alone |
 
-Which level an issue gets is a matter for the working agreement.
+Which level an issue gets is a matter for the working agreement. Once it is set, only the human raises it.
 
 ## Specs, sub-issues and the frontier
 
