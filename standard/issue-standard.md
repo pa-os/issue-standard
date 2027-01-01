@@ -2,7 +2,7 @@
 
 How this repository's issues are organised, whatever tool holds them. `issue-tracker.md` says how each operation below is done in that tool.
 
-How the work on an issue is done is not part of this standard: when an issue is ready, what the human decides, how a change is reviewed and when it may merge. The repository's **working agreement** sets that; its agent instructions name it.
+How the work on an issue is done is not part of this standard: when an issue is ready, what the human decides, how a change is reviewed and when it may merge. The repository's **working contract** sets that; its agent instructions name it.
 
 ## Issues
 
